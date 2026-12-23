@@ -122,7 +122,7 @@ jobs:
         run: bash scripts/reel-medya.sh
 
       - name: Denetim için çıktıyı sakla
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: reel-${{ inputs.slug }}
           path: out/
