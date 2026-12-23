@@ -1,0 +1,11 @@
+# Bağımlılık izleme (SCRUM-83, 23.12.2026).
+# Bu depoda paket bildirimi yok; izlenen tek yüzey iş akışlarındaki action sürümleri.
+# PR'lar sahibin merge kapısından geçer; otomatik merge yok.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Istanbul
