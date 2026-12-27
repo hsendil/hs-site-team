@@ -54,17 +54,21 @@ async function mevcutIssue(baslik) {
   return bulunan ? bulunan.html_url : null;
 }
 
+const VARLIKLAR = {
+  "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&apos;": "'",
+};
+const varlikCoz = (s) => s.replace(/&(?:amp|lt|gt|quot|#39|apos);/g, (m) => VARLIKLAR[m]);
+
 function temizle(s) {
-  return String(s ?? "")
-    .replace(/<!\[CDATA\[|\]\]>/g, "")
-    .replace(/<[^>]+>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+  let metin = String(s ?? "").replace(/<!\[CDATA\[|\]\]>/g, "");
+  // Etiket silinince yeni bir etiket oluşabilir; değişmeyene kadar silinir.
+  let onceki;
+  do {
+    onceki = metin;
+    metin = metin.replace(/<[^>]+>/g, "");
+  } while (metin !== onceki);
+  // Besleme başlıkları XML içinde HTML taşır (&amp;#39;): iki katman çözülür.
+  return varlikCoz(varlikCoz(metin)).replace(/\s+/g, " ").trim();
 }
 
 function ogeAyikla(xml) {
