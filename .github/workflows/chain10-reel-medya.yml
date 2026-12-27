@@ -53,6 +53,10 @@ concurrency:
   group: chain10-reel-medya
   cancel-in-progress: false
 
+# İş yalnız depoyu okur; yazma gereken yerde ayrı secret kullanılır.
+permissions:
+  contents: read
+
 jobs:
   medya:
     runs-on: ubuntu-latest

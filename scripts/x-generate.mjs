@@ -88,8 +88,8 @@ async function fetchBlogPost(slug) {
   const title = html.match(/<title>([^<]+)<\/title>/)?.[1]?.trim() ?? slug;
   // Kaba metin çıkarımı: script/style at, etiketleri soy, boşlukları sadeleştir
   const text = html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<script\b[\s\S]*?<\/script\b[^>]*>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style\b[^>]*>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&[a-z]+;/gi, " ")
     .replace(/\s+/g, " ")
